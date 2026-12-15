@@ -2,6 +2,8 @@
 
 **Verdantia** is a static website for a *Design and Analysis of Algorithms (DAA)* course project at KLE Technological University. The team planned a fictional city, Verdantia, near the Malaprabha river. They designed its railway network, then used classic algorithms and data structures to solve its problems: supply-chain routing, fare calculation, security, route planning, train scheduling and a lost-and-found system. The site presents the city blueprint, the business cases, a budget, links to the UN Sustainable Development Goals, a complexity analysis and reflections.
 
+**Team site:** [geeky-rish.github.io/proj-verdantia.github.io](https://geeky-rish.github.io/proj-verdantia.github.io/). This was a four-person team project, and that is the team's shared site. This repository is my copy of the course portfolio.
+
 [![Deploy static content to Pages](https://github.com/simran-kalkeri/verdantia/actions/workflows/static.yml/badge.svg)](https://github.com/simran-kalkeri/verdantia/actions/workflows/static.yml)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -68,7 +70,9 @@ The cases were chosen with the **Analytic Hierarchy Process (AHP)**, scoring eac
 
 ## Demo / Screenshots
 
-**Live site:** https://simran-kalkeri.github.io/verdantia/ (deployed by the GitHub Pages workflow)
+**Team site:** https://geeky-rish.github.io/proj-verdantia.github.io/
+
+**This repository's copy:** https://simran-kalkeri.github.io/verdantia/ (deployed by the GitHub Pages workflow)
 
 Hand-drawn city plan of Verdantia:
 
