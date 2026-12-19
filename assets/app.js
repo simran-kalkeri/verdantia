@@ -1,4 +1,4 @@
-import { W, H, STATIONS, dijkstra, prim } from "./plan.js?v=8";
+import { W, H, STATIONS, dijkstra, prim } from "./plan.js?v=10";
 
 const $ = (s) => document.querySelector(s), root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches, isDark = () => root.dataset.theme === "dark", wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
 const themed = [], seen = new Map(), eye = new IntersectionObserver((es) => es.forEach((e) => seen.get(e.target)?.(e.isIntersecting)), { threshold: 0.2 }), watch = (el, fn) => { seen.set(el, fn); eye.observe(el); };
@@ -32,7 +32,7 @@ function fit() {
 }
 (async () => {
   try {
-    const { city } = await import("./city.js?v=8");
+    const { city } = await import("./city.js?v=10");
     town = city(canvas, { still, onFrame: () => { for (const s of ids) { const [x, y] = town.where(s); pins[s].style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; } } });
   } catch (e) { console.warn("3D city unavailable", e); $("#stops").remove(); hero.classList.add("no3d"); return; }
   town.theme(isDark()); themed.push(() => town.theme(isDark())); fit(); new ResizeObserver(fit).observe(hero); document.fonts.ready.then(fit); mark("here", [1]);
@@ -82,11 +82,17 @@ function fit() {
 
 /* ---------- lockers ---------- */
 {
-  const N = 12, box = $("#doors"), held = Array.from({ length: N }, () => []), hash = (s) => [...s.toLowerCase()].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 9973, 7) % N; let shut = 0;
+  const N = 12, box = $("#doors"), held = Array.from({ length: N }, () => []), code = (s) => [...s.toLowerCase()].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 9973, 7), who = $("#who"), same = (a, b) => a.toLowerCase() === b.toLowerCase();
   box.innerHTML = Array.from({ length: N }, (_, i) => `<div><i>${i + 1}</i></div>`).join("");
-  const open = (i, name) => { [...box.children].forEach((d, j) => d.classList.toggle("open", i === j)); box.children[i].querySelectorAll("span, b").forEach((x) => x.remove()); for (const h of held[i].slice(-4)) { const e = document.createElement(h === name ? "b" : "span"); e.textContent = h; box.children[i].prepend(e); } clearTimeout(shut); shut = setTimeout(() => box.children[i].classList.remove("open"), 5200); };
-  for (const s of ["Asha", "Kabir", "Meera", "Rohan", "Zoya", "Dev", "Tara"]) held[hash(s)].push(s);
-  $("#stow").onsubmit = (e) => { e.preventDefault(); const name = $("#who").value.trim(); if (!name) return $("#who").focus(); const i = hash(name), had = held[i].some((h) => h.toLowerCase() === name.toLowerCase()), mates = held[i].length - (had ? 1 : 0); if (!had) held[i].push(name); open(i, name); $("#l-say").textContent = `${name} always hashes to locker ${i + 1}, so there is no need to look in the other 11.${mates ? ` It shares with ${mates === 1 ? "one other name" : `${mates} others`}.` : ""}`; };
+  for (const s of ["Asha", "Kabir", "Meera", "Rohan", "Zoya", "Dev", "Tara"]) held[code(s) % N].push(s);
+  function find(name) {
+    const n = code(name), i = n % N; if (!held[i].some((h) => same(h, name))) held[i].push(name);
+    [...box.children].forEach((d, j) => { d.classList.toggle("open", i === j); d.querySelectorAll("span, b").forEach((x) => x.remove()); });
+    for (const h of [name, ...held[i].filter((h) => !same(h, name)).slice(-2)]) { const e = document.createElement(h === name ? "b" : "span"); e.textContent = h; box.children[i].append(e); }
+    const sum = $("#l-sum"); sum.replaceChildren(); for (const [big, small] of [[name, "the name"], [n.toLocaleString("en-US"), "as a number"], [`Locker ${i + 1}`, "open this one"]]) { const e = document.createElement("span"), b = document.createElement("b"); b.textContent = big; e.append(b, small); sum.append(e); }
+  }
+  $("#stow").onsubmit = (e) => { e.preventDefault(); const name = who.value.trim(); if (!name) return who.focus(); find(name); };
+  find("Meera");
 }
 
 /* ---------- lost and found ---------- */

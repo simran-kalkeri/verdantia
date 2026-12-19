@@ -61,9 +61,11 @@ input[type="range"]::-moz-range-thumb { width: 4.4rem; height: 2rem; border: 0; 
 #flaps > div { display: grid; grid-template-columns: 5fr 10fr 7fr; gap: clamp(.5rem, 1.4vw, 1.4rem); } #flaps span { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
 #flaps i { font: 700 clamp(.82rem, 1.62vw, 1.5rem)/1 "Instrument Sans", sans-serif; text-align: center; padding: .5em 0; color: var(--sun); background: linear-gradient(#ffffff1f 48%, #000 48% 52%, #ffffff14 52%); border-radius: .18em; min-width: 0; }
 #flaps .head { font-weight: 600; font-size: 1rem; }
+.sum { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 1.6rem; margin-bottom: 1.1rem; } .sum span { position: relative; display: flex; flex-direction: column; font-size: .95rem; min-width: 0; } .sum b { font: 900 1.7rem/1.1 "Londrina Solid", sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum span + span::before { content: ""; position: absolute; left: -1.25rem; top: .62rem; width: .6rem; height: .6rem; border: solid currentColor; border-width: .2rem .2rem 0 0; transform: rotate(45deg); } .sum span:last-child b { color: var(--sun); }
 #doors { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; background: #0003; padding: .6rem; border-radius: .7rem; perspective: 700px; }
 #doors div { position: relative; aspect-ratio: .82; background: #2a0b12; border-radius: .3rem; color: var(--cream); font-size: .84rem; font-weight: 600; line-height: 1.15; padding: .35rem; overflow: visible; display: flex; flex-direction: column; gap: .15rem; }
-#doors span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #doors b { color: var(--sun); }
+#doors span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #doors b { color: var(--sun); font-size: 1.05rem; overflow-wrap: anywhere; } #doors .open { box-shadow: 0 0 0 .22rem var(--cream); z-index: 2; }
 #doors i { position: absolute; inset: 0; border-radius: .3rem; background: radial-gradient(circle at 80% 55%, #10301f 0 .22rem, #0000 .25rem), repeating-linear-gradient(0deg, #10301f55 0 2px, #0000 2px 6px) 50% 80% / 50% 1rem no-repeat, #ffc21f; transform-origin: 0 50%; transition: transform .55s cubic-bezier(.3, 1.4, .5, 1); color: #10301f; font: 900 1.5rem/1 "Londrina Solid", sans-serif; padding: .5rem; }
 #doors .open i { transform: rotateY(-98deg); }
 .hall input { border: 0; border-radius: .6rem; padding: .7rem 1rem; background: var(--cream); color: #10301f; font-weight: 600; width: 13rem; } .hall input::placeholder { color: #10301f99; }

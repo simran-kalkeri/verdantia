@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@450;600;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=10">
 <script>document.documentElement.dataset.theme = localStorage.getItem("verdantia-theme") || "light";</script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 </head>
@@ -58,10 +58,11 @@
       <p id="b-say" class="note">Distances are from station 1. The times are samples.</p>
     </article>
     <article class="lockers">
-      <h3>Find a passenger in one step</h3>
+      <h3>Your name picks your locker</h3>
+      <p id="l-sum" class="sum" aria-live="polite"></p>
       <div id="doors"></div>
-      <form id="stow" class="row"><input id="who" maxlength="14" placeholder="Type any name" aria-label="Name to store" autocomplete="off"><button class="btn">Store it</button></form>
-      <p id="l-say" class="note">A hash table turns a name into a locker number.</p>
+      <form id="stow" class="row"><input id="who" maxlength="14" placeholder="Type any name" aria-label="Passenger name" autocomplete="off"><button class="btn">Find my locker</button></form>
+      <p id="l-say" class="note">The same name always gives the same number, so staff open one door and never search the other 11. This is called hashing.</p>
     </article>
     <article class="lost">
       <h3>Search the lost and found</h3>
@@ -86,6 +87,6 @@
     <li><a href="course.html">The problem we chose</a></li><li><a href="Business.html">Six railway cases</a></li><li><a href="blueprint.html">All 27 × 27 distances</a></li><li><a href="technical.html">How fast each algorithm is</a></li><li><a href="budget.html">Full budget</a></li><li><a href="sdg.html">UN goals</a></li><li><a href="reflections.html">Reflections</a></li><li><a href="https://geeky-rish.github.io/proj-verdantia.github.io/">Our team site</a></li>
   </ul>
 </footer>
-<script type="module" src="assets/app.js?v=8"></script>
+<script type="module" src="assets/app.js?v=10"></script>
 </body>
 </html>

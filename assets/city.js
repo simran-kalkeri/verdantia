@@ -1,6 +1,6 @@
 // The Verdantia model: the team's pencil plan, and the city that grows out of it.
 import * as THREE from "three";
-import { W, H, STATIONS, LINKS, dijkstra } from "./plan.js?v=8";
+import { W, H, STATIONS, LINKS, dijkstra } from "./plan.js?v=10";
 
 const { sin, cos, abs, min, max, hypot, PI } = Math, U = 100; // 100 pixels on the drawing = 1 unit
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), ease = (t) => t * t * (3 - 2 * t), pop = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2);
