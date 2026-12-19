@@ -27,11 +27,13 @@
 
 ## Features
 
-The site has eight pages that share a navigation bar.
+The home page is a playable model of the city. It opens on the team's hand-drawn plan, and a 3D city grows out of it. Tap any of the 27 stations and the train finds the shortest way there with Dijkstra's algorithm. Further down you can lay the metro with Prim's algorithm (it gives back the network the team drew: 26 links, 69 km), sort a departure board, store names in hashed lockers, search the lost and found, and see the budget as a skyline.
+
+The original course pages are linked from its footer and share a navigation bar.
 
 | Page | What it covers |
 |------|----------------|
-| **Home** (`index.html`) | Author intro, course objectives (algorithm analysis, optimised problem solving, practical application), team members and course details |
+| **Home** (`index.html`) | The city model, the railway cases as things to try, and the budget |
 | **Course Project** (`course.html`) | Problem statement, causes of the railway problems, the evaluation method (Analytic Hierarchy Process), the selected cases, brainstormed ideas and reference links |
 | **Business Case Studies** (`Business.html`) | Six business cases with owners and the algorithm planned for each |
 | **SDG** (`sdg.html`) | Links to SDG 9 (Industry, Innovation & Infrastructure), SDG 11 (Sustainable Cities) and SDG 13 (Climate Action) |
@@ -86,7 +88,7 @@ Railway network with numbered stations and distances between them (the source of
 
 | Layer | Technologies |
 |-------|--------------|
-| **Frontend** | HTML5, CSS3 (a stylesheet for each page), vanilla JavaScript (mobile nav toggle), Typed.js, Font Awesome, Feather Icons, Google Fonts (Poppins) |
+| **Frontend** | HTML5, CSS3, vanilla JavaScript, Three.js (the city on the home page), Typed.js, Font Awesome, Feather Icons, Google Fonts (Poppins) |
 | **Backend** | Not applicable (static site) |
 | **Database** | Not applicable |
 | **Tools & DevOps** | GitHub Actions → GitHub Pages (`.github/workflows/static.yml`) |
@@ -96,7 +98,11 @@ Railway network with numbered stations and distances between them (the source of
 ```
 verdantia/
 ├── .github/workflows/static.yml   # Deploys the repo root to GitHub Pages on push to main
-├── index.html      + index.css      # Home / team / course details
+├── index.html                       # Home: the city model
+├── assets/plan.js                   # Station positions and distances, Dijkstra and Prim
+├── assets/city.js                   # The 3D city that grows out of the plan
+├── assets/app.js, style.css         # Everything else on the home page
+├── assets/plan.webp                 # The hand-drawn plan, cleaned up from city.jpg
 ├── course.html     + course.css     # Course project, AHP, references
 ├── Business.html   + business.css   # Business case table
 ├── sdg.html        + sdg.css        # Sustainable Development Goals
@@ -118,7 +124,7 @@ git clone https://github.com/simran-kalkeri/verdantia.git
 cd verdantia
 ```
 
-Then either open `index.html` in a browser, or serve the folder locally (recommended, so links behave as they do on a web server):
+Then serve the folder locally (the home page uses JavaScript modules, so opening the file directly won't work):
 
 ```bash
 python -m http.server 8000
@@ -129,7 +135,7 @@ There are no environment variables. Icons, fonts, Typed.js and the blueprint ima
 
 ## Usage
 
-Use the navigation bar to move between sections. The **Blueprint** page is linked from the **Home** page buttons. The **Reflections** page links to the team's theory and course-project documents.
+Use the navigation bar to move between sections. The **Blueprint** page is linked from the **Home** page footer. The **Reflections** page links to the team's theory and course-project documents.
 
 ## Testing
 

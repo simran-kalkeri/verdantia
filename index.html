@@ -1,148 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Portfolio Website Design</title>
-    <link rel="stylesheet" href="index.css">
-    <!----Font awesome cdn font icon css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdantia: we drew a city, then had to run it</title>
+<meta name="description" content="Verdantia is a made-up green city with 27 metro stations, planned by four students for an algorithms course. Tap a station and watch the train find its way.">
+<meta property="og:title" content="Verdantia: we drew a city, then had to run it">
+<meta property="og:description" content="A hand-drawn city with 27 metro stations, and the algorithms that run it.">
+<meta name="theme-color" content="#35b24a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@450;600;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<script>document.documentElement.dataset.theme = localStorage.getItem("verdantia-theme") || "light";</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 </head>
 <body>
-    <div class="hero-header">
-        <div class="wrapper">
-            <header>
-                <div class="logo">
-                    <i class="fa-solid fa-a"></i>
-                    <div class="logo-text">Verdantia</div>
-                </div>
-                <nav>
-                    <div class="togglebtn">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <ul class="navlinks">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="course.html">Course Project</a></li>
-                        <li><a href="Business.html">Business Case Studies</a></li>
-                        <li><a href="sdg.html">SDG</a></li>
-                        <li><a href="budget.html">Budget</a></li>
-                        <li><a href="technical.html">Technical Aspects</a></li>
-                        <li><a href="reflections.html">Reflections</a></li>
-                    </ul>
-                </nav>
-            </header>
-            <div class="container">
-                <div class="hero-pic">
-                    <img src="#" alt="profile pic">
-                </div>
-                <div class="hero-text">
-                    
-                    <h1>Simran Kalkeri</h1>
-                    <p> Hi, I'm currently diving into the world of design analysis and algorithms. 
-                        With a keen interest in problem-solving and optimization, 
-                        I’m excited to explore how algorithms can efficiently solve complex challenges. 
-                        Through this course, I aim to enhance my skills in algorithm design, computational complexity, 
-                        and data structure optimization, laying a strong foundation for future software development and technical problem-solving.
-                    </p>
+<header class="hero">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div id="stops"></div>
+  <nav>
+    <a class="brand" href="#top">Verdantia</a>
+    <span><a class="wide" href="#track">Track</a><a class="wide" href="#hall">Station</a><a class="wide" href="#budget">Budget</a><a href="https://github.com/simran-kalkeri/verdantia">GitHub</a></span>
+    <button id="theme" aria-label="Switch between day and night"><i></i></button>
+  </nav>
+  <div class="say" id="top">
+    <h1>We drew a city. Then we had to run it.</h1>
+    <p>Verdantia is a made-up green city for 20 lakh people, planned by four of us for an algorithms course. <b>Tap any station and the train will find its way there.</b></p>
+  </div>
+  <div class="ticket" aria-live="polite">
+    <div><small>From</small><b id="t-from">1</b></div><div><small>To</small><select id="t-to" aria-label="Choose a station"></select></div><div class="grow"><small id="t-what">Shortest way</small><b id="t-km">Pick a station</b></div>
+  </div>
+  <button id="flip">See our pencil plan</button>
+</header>
 
-                    <div class="btn-group">
-                        <a href="#team" class="btn active">Team Members</a>
-                        <a href="blueprint.html" class="btn">Blueprint</a>
-                    </div>
+<main>
+<section id="track" class="track">
+  <div class="words">
+    <h2>Reach everyone with the least track</h2>
+    <p>There are 351 pairs of stations you could join. Prim’s algorithm starts at station 1 and keeps adding the shortest link to somewhere new.</p>
+    <div class="count"><b id="p-km">0</b> km of track, <b id="p-n">1</b> of 27 stations</div>
+    <label class="lay"><span class="sr">Links laid</span><input id="lay" type="range" min="0" max="26" value="0"></label>
+    <button id="p-play" class="btn">Lay the track</button>
+    <p id="p-say" class="note"></p>
+  </div>
+  <canvas id="sheet" width="1668" height="1928" role="img" aria-label="Our hand-drawn plan of Verdantia with the metro links being added one by one"></canvas>
+</section>
 
-                    <div class="social">
-                        
-                        <a href="https://www.linkedin.com/in/simran-kalkeri-3078b4343/"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/01fe23bci087"><i class="fa-brands fa-github"></i></a>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
+<section id="hall" class="hall">
+  <h2>Keep the station in order</h2>
+  <div class="stands">
+    <article class="board">
+      <h3>Sort the departures</h3>
+      <div id="flaps" role="table" aria-label="Sample departures"></div>
+      <div class="row"><button class="btn" data-sort="time">Sort by time</button><button class="btn" data-sort="km">Sort by distance</button><button class="btn ghost" data-sort="mix">Mix up</button></div>
+      <p id="b-say" class="note">Distances are from station 1. The times are samples.</p>
+    </article>
+    <article class="lockers">
+      <h3>Find a passenger in one step</h3>
+      <div id="doors"></div>
+      <form id="stow" class="row"><input id="who" maxlength="14" placeholder="Type any name" aria-label="Name to store" autocomplete="off"><button class="btn">Store it</button></form>
+      <p id="l-say" class="note">A hash table turns a name into a locker number.</p>
+    </article>
+    <article class="lost">
+      <h3>Search the lost and found</h3>
+      <div class="tape" aria-hidden="true"><div id="tape"></div><i id="lens"></i></div>
+      <form id="seek" class="row"><input id="what" maxlength="14" value="umbrella" aria-label="Lost item" autocomplete="off"><button class="btn">Search</button></form>
+      <p id="s-say" class="note">Brute force: slide the word along and check every place it could fit.</p>
+    </article>
+  </div>
+</section>
 
-        <div id="objectives" class="objectives-container">
-            <h2><i class="fa-solid fa-bullseye"></i> Objectives</h2>
-            <div class="card-list">
-                <div class="card">
-                    <h3>Efficient Algorithm Analysis</h3>
-                    <p>Develop a thorough understanding of advanced algorithms by analyzing their design and implementation for solving complex computational problems. This includes evaluating their time and space complexity for real-world applications.</p>
-                </div>
-                <div class="card">
-                    <h3>Optimized Problem Solving</h3>
-                    <p>Apply design techniques such as dynamic programming, divide-and-conquer, and greedy algorithms to optimize solutions for computationally intensive tasks. Focus on creating scalable and efficient systems.</p>
-                </div>
-                <div class="card">
-                    <h3>Practical Application</h3>
-                    <p>Translate theoretical knowledge of algorithms into practical solutions by implementing them in domains such as web scraping, data analytics, and full-stack development, ensuring alignment with industry best practices.</p>
-                </div>
-            </div>
-        </div>
+<section id="budget" class="budget">
+  <div class="top"><h2>Pay for it all</h2><p>₹78,300 crore a year. <b>Each window is ₹100 crore.</b> Tap a building to see what is inside.</p></div>
+  <div id="sky"></div>
+  <p id="m-say" aria-live="polite"></p>
+</section>
+</main>
 
-        <div id="team" class="team-section">
-            <h2><i class="fa-solid fa-users"></i> Our Team</h2>
-            <div class="team-container">
-                <div class="team-card">
-                    <h3>RISHI P KULKARNI</h3>
-                    <p>SRN: 01FE23BCI088</p>
-                    <div class="social-icons">
-                        <a href="https://www.linkedin.com/in/rishipkulkarni/"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/geeky-rish"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://geeky-rish.github.io/proj-verdantia.github.io/index.html"><i class="fa-brands fa-portfolio"></i></a>
-                    </div>
-                </div>
-                <div class="team-card">
-                    <h3>AMAANALI DODDAMANI</h3>
-                    <p>SRN: 01FE23BCI091</p>
-                    <div class="social-icons">
-                        <a href="https://www.linkedin.com/in/amaanali-doddamani-42b598293/"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/AMAANALI70"><i class="fa-brands fa-github"></i></a>
-                        <a href="#"><i class="fa-brands fa-portfolio"></i></a>
-                    </div>
-                </div>
-                <div class="team-card">
-                    <h3>SPARSH S NAIK</h3>
-                    <p>SRN: 01FE23BCI085</p>
-                    <div class="social-icons">
-                        <a href="https://www.linkedin.com/in/sparsh-naik-032362267/"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/SparshSunilNaik"><i class="fa-brands fa-github"></i></a>
-                        <a href="#"><i class="fa-brands fa-portfolio"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="course-details">
-            <h2><i class="fa-solid fa-book"></i> Course Details</h2>
-            <div class="details">
-                <p><strong>Course:</strong> DAA (Design and Analysis of Algorithms)</p>
-                <p><strong>Course Instructor:</strong> K.M.M RAJASHEKARAIAH</p>
-                <p><strong>University:</strong> KLE Technological University</p>
-                <p><strong>Portfolio Domain:</strong> Google</p>
-            </div>
-        </div>
-        
-        
-
-        <!-- Typed.js for typing text effect -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
-        <script>
-            var togglebtn = document.querySelector(".togglebtn");
-            var nav = document.querySelector(".navlinks");
-
-            togglebtn.addEventListener("click", function(){
-                this.classList.toggle("click");
-                nav.classList.toggle("open");
-            });
-
-            var typed = new Typed(".input", {
-                strings: ["Frontend Developer", "UX Designer", "Web Developer"],
-                typedSpeed: 70,
-                backSpeed: 55,
-                loop: true
-            });
-        </script>
-    </body>
+<footer>
+  <p class="big">Planned on paper by four students at KLE Technological University</p>
+  <p>Our site for the Design and Analysis of Algorithms course. Built around three UN goals: industry and infrastructure, sustainable cities, and climate action.</p>
+  <ul>
+    <li><a href="course.html">The problem we chose</a></li><li><a href="Business.html">Six railway cases</a></li><li><a href="blueprint.html">All 27 × 27 distances</a></li><li><a href="technical.html">How fast each algorithm is</a></li><li><a href="budget.html">Full budget</a></li><li><a href="sdg.html">UN goals</a></li><li><a href="reflections.html">Reflections</a></li><li><a href="https://geeky-rish.github.io/proj-verdantia.github.io/">Our team site</a></li>
+  </ul>
+</footer>
+<script type="module" src="assets/app.js?v=8"></script>
+</body>
 </html>
